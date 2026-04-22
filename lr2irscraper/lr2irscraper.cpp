@@ -446,9 +446,9 @@ static void work(WorkPool* work_pool_, const unsigned worker_count)
         errors.clear();
         for (int attempt = 0; attempt < max_attempts; ++attempt)
         {
-            const auto request_time = std::chrono::duration_cast<std::chrono::seconds>(
-                                          std::chrono::high_resolution_clock::now().time_since_epoch())
-                                          .count();
+            const auto request_time =
+                std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch())
+                    .count();
             auto val =
                 fetch(work_pool.your_lr2id, md5_to_fetch).and_then([](std::string&& s) { return parse(std::span{s}); });
             if (val)
