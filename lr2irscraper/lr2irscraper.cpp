@@ -570,8 +570,6 @@ static std::expected<void, ErrorDescription> mass_insert_to_retry(WorkPool& work
     int ret = sqlite3_prepare_v3(db, insert_to_retry_sql.data(), insert_to_retry_sql.size(), 0, &stmt, nullptr);
     if (ret != 0)
         return std::unexpected{ErrorDescription{std::format("sqlite3_prepare_v3: {} ({})", sqlite3_errmsg(db), ret)}};
-    if (ret != 0)
-        return std::unexpected{ErrorDescription{std::format("sqlite3_prepare_v3: {} ({})", sqlite3_errmsg(db), ret)}};
     while (!work_pool.queue.empty())
     {
         const auto& task = work_pool.queue.front();
