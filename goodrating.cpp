@@ -57,6 +57,7 @@ static constexpr auto&& cheatersList =
 	139857, //Pazo
 	111571, //AiLee
 	183696, //zionfan
+	113341, //万年女王
 };
 
 template<typename T>
